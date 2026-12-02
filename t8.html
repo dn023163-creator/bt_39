@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập T8: Tạo bảng cửu chương</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.big{font-size:3rem;font-weight:700;text-align:center;margin:14px 0;color:var(--pri)}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.res{font-size:1.2rem;font-weight:600;margin-top:12px}#tbl div{padding:4px 0;border-bottom:1px solid var(--line)}</style>
+</head>
+<body>
+<header><h1>Bài tập T8: Tạo bảng cửu chương</h1><nav><a href="bt38.html">← Bài Tập 38</a></nav></header>
+<main><section class="card"><h2>Bài tập T8: Tạo bảng cửu chương</h2><p style="color:var(--muted)">Hiển thị bảng cửu chương của một số (mặc định 7) trong &lt;div&gt; bằng vòng lặp.</p>
+<div class="row"><input id="n" type="number" min="1" value="7" style="max-width:120px"><button id="b">Hiển thị</button></div><div id="tbl"></div>
+</section></main>
+<script>
+function build(){
+  var n=parseInt(document.getElementById("n").value,10),box=document.getElementById("tbl");
+  if(isNaN(n)){box.textContent="Vui lòng nhập một số.";return}
+  box.innerHTML="";
+  for(var i=1;i<=10;i++){var d=document.createElement("div");d.textContent=n+" × "+i+" = "+(n*i);box.appendChild(d)}
+}
+document.getElementById("b").onclick=build;build();
+</script>
+</body>
+</html>

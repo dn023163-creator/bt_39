@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phòng khám CareClinic – Đặt lịch khám</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>CareClinic · Đặt lịch khám</h1>
+  <nav>
+    <a href="#dat-lich" id="n1">Đặt lịch khám</a>
+    <a href="#quan-ly" id="n2">Quản lý lịch hẹn</a>
+    <a href="bt38.html" id="l38" class="ext">Bài Tập 38</a>
+    <a href="quiz.html" class="ext">Bài Tập 37</a>
+  </nav>
+</header>
+<main>
+<section id="v1" class="card">
+  <h2>Đặt lịch khám bệnh</h2>
+  <form id="f" novalidate>
+    <div class="grid">
+      <div><label for="name">Họ tên bệnh nhân <span>*</span></label><input id="name" autocomplete="name"><div class="err" id="e-name"></div></div>
+      <div><label for="phone">Số điện thoại <span>*</span></label><input id="phone" inputmode="numeric" maxlength="10" placeholder="0xxxxxxxxx" autocomplete="tel"><div class="err" id="e-phone"></div></div>
+      <div><label for="email">Email <span>*</span></label><input id="email" type="email" autocomplete="email"><div class="err" id="e-email"></div></div>
+      <div><label for="dept">Khoa khám <span>*</span></label>
+        <select id="dept"><option value="">-- Chọn khoa --</option><option>Nội</option><option>Ngoại</option><option>Nhi</option><option>Răng Hàm Mặt</option></select><div class="err" id="e-dept"></div></div>
+      <div><label for="date">Ngày khám <span>*</span></label><input id="date" type="date"><div class="err" id="e-date"></div></div>
+      <div><label for="slot">Khung giờ khám <span>*</span></label><select id="slot"></select><div class="err" id="e-slot"></div></div>
+      <div class="full"><label for="sym">Triệu chứng bệnh <span>*</span></label><textarea id="sym" rows="4"></textarea><div class="err" id="e-sym"></div></div>
+      <div class="full"><button type="submit">Đặt lịch</button></div>
+    </div>
+  </form>
+</section>
+
+<section id="v2" class="card hide">
+  <h2>Tra cứu &amp; quản lý lịch hẹn</h2>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Tìm theo số điện thoại hoặc mã lịch hẹn">
+    <select id="sort"><option value="asc">Ngày khám: Tăng dần</option><option value="desc">Ngày khám: Giảm dần</option></select>
+  </div>
+  <div class="wrap"><table>
+    <thead><tr><th>Mã lịch hẹn</th><th>Họ tên</th><th>Số điện thoại</th><th>Khoa</th><th>Ngày giờ khám</th><th>Trạng thái</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+</section>
+</main>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="modal">
+    <div class="tick">✓</div>
+    <h3 id="mt" style="margin:0 0 6px">Đặt lịch thành công!</h3>
+    <div>Mã lịch hẹn của bạn:</div>
+    <div class="code" id="mc"></div>
+    <div><button id="mclose" type="button">Đóng</button></div>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/links.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

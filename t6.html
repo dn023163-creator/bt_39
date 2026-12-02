@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập T6: Kiểm tra số chẵn/lẻ</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.big{font-size:3rem;font-weight:700;text-align:center;margin:14px 0;color:var(--pri)}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.res{font-size:1.2rem;font-weight:600;margin-top:12px}#tbl div{padding:4px 0;border-bottom:1px solid var(--line)}</style>
+</head>
+<body>
+<header><h1>Bài tập T6: Kiểm tra số chẵn/lẻ</h1><nav><a href="bt38.html">← Bài Tập 38</a></nav></header>
+<main><section class="card"><h2>Bài tập T6: Kiểm tra số chẵn/lẻ</h2><p style="color:var(--muted)">Nhập một số, bấm nút để hiển thị "Số chẵn" hoặc "Số lẻ".</p>
+<div class="row"><input id="n" type="number" step="1" placeholder="Nhập một số nguyên" style="max-width:240px"><button id="b">Kiểm tra</button></div><div class="res" id="m"></div>
+</section></main>
+<script>
+document.getElementById("b").onclick=function(){
+  var v=document.getElementById("n").value.trim(),m=document.getElementById("m");
+  if(v===""||!Number.isInteger(Number(v))){m.textContent="Vui lòng nhập một số nguyên hợp lệ.";return}
+  m.textContent=(Number(v)%2===0)?"Số chẵn":"Số lẻ";
+};
+</script>
+</body>
+</html>

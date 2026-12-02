@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập K7: Hiệu Ứng Parallax Scrolling</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.res{font-size:1.2rem;font-weight:600;margin-top:12px}.hero{height:260px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),repeating-linear-gradient(135deg,#0b7a75 0 40px,#1aa39b 40px 80px,#065a56 80px 120px);background-size:100% 600px;background-repeat:repeat;margin:16px 0}.hero h3{font-size:2rem;margin:0;text-shadow:0 2px 6px rgba(0,0,0,.5)}.txt p{margin:0 0 70px}</style>
+</head>
+<body>
+<header><h1>Bài tập K7: Hiệu Ứng Parallax Scrolling</h1><nav><a href="bt38.html">← Bài Tập 38</a></nav></header>
+<main><section class="card"><h2>Bài tập K7: Hiệu Ứng Parallax Scrolling</h2><p style="color:var(--muted)">Cuộn trang: ảnh nền di chuyển chậm hơn nội dung (tốc độ nền = 50% tốc độ cuộn).</p>
+<div class="hero" id="hero"><h3>Parallax</h3></div><div class="txt"><p>Cuộn xuống để thấy ảnh nền trượt chậm hơn phần chữ.</p><p>Sự kiện scroll đọc window.scrollY, nhân với hệ số 0.5 rồi gán vào background-position-y của khối nền.</p><p>Nền chuyển động chậm hơn nội dung tạo cảm giác chiều sâu (thị sai).</p><p>Đoạn nội dung 4: thêm văn bản để trang đủ dài và có thể cuộn.</p><p>Đoạn nội dung 5: thêm văn bản để trang đủ dài và có thể cuộn.</p><p>Đoạn nội dung 6: thêm văn bản để trang đủ dài và có thể cuộn.</p><p>Đoạn nội dung 7: thêm văn bản để trang đủ dài và có thể cuộn.</p><p>Đoạn nội dung 8: thêm văn bản để trang đủ dài và có thể cuộn.</p></div><div class="hero" id="hero2"><h3>Khối nền thứ hai</h3></div><div class="txt"><p>Hết trang. Cuộn ngược lên để xem hiệu ứng theo chiều ngược lại.</p><p style="height:300px"></p></div>
+</section></main>
+<script src="js/theme.js"></script>
+<script>
+var heroes=[document.getElementById("hero"),document.getElementById("hero2")];
+function update(){
+  var sy=window.scrollY;
+  heroes.forEach(function(h){
+    var top=h.getBoundingClientRect().top+sy;
+    h.style.backgroundPosition="center "+((sy-top)*0.5)+"px";
+  });
+}
+window.addEventListener("scroll",update);update();
+</script>
+</body>
+</html>

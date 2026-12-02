@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài Tập 37 – Trắc nghiệm Thiết kế Web</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.q{margin-bottom:14px}.q h3{margin:0 0 8px;font-size:1rem}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;word-break:break-word}
+.opt input{width:auto;margin-top:4px}
+.opt.ok{border-color:var(--ok);background:rgba(30,142,78,.14)}
+.opt.bad{border-color:var(--err);background:rgba(192,57,43,.14)}
+#bar{position:sticky;top:0;z-index:5;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#res{font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>Bài Tập 37 · Trắc nghiệm Thiết kế Web</h1><nav><a href="index.html">Đặt lịch khám</a><a href="bt38.html">Bài Tập 38</a></nav></header>
+<main>
+  <div class="card" id="bar"><span id="res">Chọn đáp án rồi bấm "Nộp bài" · 50 câu · thang 10</span><span><button id="sub">Nộp bài</button> <button class="sec" id="again">Làm lại</button></span></div>
+  <div id="list"></div>
+</main>
+<script src="js/theme.js"></script>
+<script src="js/questions.js"></script>
+<script>
+var Q=QDATA.trim().split("\n").map(function(l){var p=l.split("|");return{q:p[0],a:p[1],o:p.slice(1)}});
+var cur=[],done=false;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function build(){
+  done=false;cur=shuffle(Q);
+  var box=document.getElementById("list");box.innerHTML="";
+  document.getElementById("res").textContent='Chọn đáp án rồi bấm "Nộp bài" · '+Q.length+' câu · thang 10';
+  cur.forEach(function(it,i){
+    var c=document.createElement("div");c.className="card q";
+    var h=document.createElement("h3");h.textContent="Câu "+(i+1)+". "+it.q;c.appendChild(h);
+    shuffle(it.o).forEach(function(o){
+      var l=document.createElement("label");l.className="opt";
+      var r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=o;
+      var s=document.createElement("span");s.textContent=o;
+      l.appendChild(r);l.appendChild(s);c.appendChild(l);
+    });
+    box.appendChild(c);
+  });
+  window.scrollTo(0,0);
+}
+document.getElementById("sub").onclick=function(){
+  if(done)return;done=true;var ok=0,blank=0;
+  cur.forEach(function(it,i){
+    var sel=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!sel)blank++;else if(sel.value===it.a)ok++;
+    document.querySelectorAll('input[name="q'+i+'"]').forEach(function(r){
+      r.disabled=true;var l=r.parentNode;
+      if(r.value===it.a)l.classList.add("ok");else if(r.checked)l.classList.add("bad");
+    });
+  });
+  var pt=(ok*10/Q.length).toFixed(2);
+  document.getElementById("res").textContent="Đúng "+ok+"/"+Q.length+" câu · Điểm: "+pt+"/10"+(blank?" · Bỏ trống "+blank+" câu":"");
+  window.scrollTo(0,0);
+};
+document.getElementById("again").onclick=build;
+build();
+</script>
+</body>
+</html>

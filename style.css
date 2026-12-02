@@ -1,0 +1,52 @@
+:root{--bg:#f3f7fa;--card:#fff;--text:#1d2b36;--muted:#5f7280;--pri:#0b7a75;--pri-t:#fff;--line:#d5e0e7;--err:#c0392b;--ok:#1e8e4e;--warn:#b7791f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.dark{--bg:#0f1a21;--card:#17252e;--text:#e6eef3;--muted:#9bb0bd;--pri:#2fb7b0;--pri-t:#06201f;--line:#2b3e4a;--err:#ff7b6b;--ok:#4cd187;--warn:#f0b954;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+header h1{font-size:1.1rem;margin:0;color:var(--pri)}
+nav{display:flex;gap:8px}
+nav a{padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--text);border:1px solid var(--line);font-size:.95rem}
+nav a.active{background:var(--pri);color:var(--pri-t);border-color:var(--pri)}
+main{max-width:960px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+h2{margin:0 0 16px;font-size:1.25rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+label span{color:var(--err)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+.invalid{border-color:var(--err)}
+.err{color:var(--err);font-size:.82rem;min-height:1.1em;margin-top:2px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--pri);background:var(--pri);color:var(--pri-t);padding:10px 18px}
+button.sec{background:transparent;color:var(--text);border-color:var(--line)}
+button.sm{padding:5px 10px;font-size:.85rem}
+button.danger{background:var(--err);border-color:var(--err);color:#fff}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.toolbar input{flex:1 1 220px}.toolbar select{flex:0 1 200px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:middle}
+th{color:var(--muted);font-weight:600}
+.badge{padding:3px 10px;border-radius:99px;font-size:.8rem;border:1px solid currentColor;white-space:nowrap}
+.s0{color:var(--warn)}.s1{color:var(--ok)}.s2{color:var(--err)}
+.acts{display:flex;gap:6px}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.overlay.open{display:flex}
+.modal{background:var(--card);border-radius:14px;padding:24px;max-width:420px;width:100%;text-align:center;border:1px solid var(--line)}
+.modal .tick{width:52px;height:52px;border-radius:50%;background:var(--ok);color:#fff;font-size:28px;line-height:52px;margin:0 auto 10px}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25rem;font-weight:700;background:var(--bg);border:1px dashed var(--pri);padding:8px 14px;border-radius:8px;margin:8px 0 16px;word-break:break-all}
+.hide{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding:12px}.card{padding:14px}}
+nav a.ext{border-style:dashed}
+.hero{text-align:center;padding:28px 16px}.hero h2{margin:0 0 4px;font-size:1.6rem}.hero p{margin:0;color:var(--muted)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.menu-grid a{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--bg)}
+.menu-grid a:hover{border-color:var(--pri);color:var(--pri)}
+.menu-grid a.off{opacity:.45;pointer-events:none}
+.gap{margin-top:16px}
+h3.grp{margin:0 0 10px;font-size:1.05rem}
+
+body{transition:background .3s,color .3s}

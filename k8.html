@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập K8: Tính Chỉ Số BMI và Phân Loại</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.res{font-size:1.2rem;font-weight:600;margin-top:12px}</style>
+</head>
+<body>
+<header><h1>Bài tập K8: Tính Chỉ Số BMI và Phân Loại</h1><nav><a href="bt38.html">← Bài Tập 38</a></nav></header>
+<main><section class="card"><h2>Bài tập K8: Tính Chỉ Số BMI và Phân Loại</h2><p style="color:var(--muted)">Nhập cân nặng (kg) và chiều cao (m), bấm tính BMI.</p>
+<div class="row"><div><label for="w">Cân nặng (kg)</label><input id="w" type="number" min="1" step="0.1" placeholder="vd: 60"></div><div><label for="h">Chiều cao (m)</label><input id="h" type="number" min="0.5" max="2.5" step="0.01" placeholder="vd: 1.65"></div></div><button id="b">Tính BMI</button><div class="res" id="m"></div>
+</section></main>
+<script src="js/theme.js"></script>
+<script>
+function bmi(w,h){return w/(h*h)}
+function classify(x){if(x<18.5)return"Thiếu cân";if(x<25)return"Bình thường";return"Thừa cân"}
+document.getElementById("b").onclick=function(){
+  var w=parseFloat(document.getElementById("w").value),h=parseFloat(document.getElementById("h").value),m=document.getElementById("m");
+  if(!(w>0)||!(h>0)||h>2.5){m.textContent="Vui lòng nhập cân nặng (kg) và chiều cao (m) hợp lệ, ví dụ 1.65.";return}
+  var x=bmi(w,h);m.textContent="BMI = "+x.toFixed(1)+" → "+classify(x);
+};
+</script>
+</body>
+</html>

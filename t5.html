@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập T5: Đồng hồ đếm ngược</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.big{font-size:3rem;font-weight:700;text-align:center;margin:14px 0;color:var(--pri)}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.res{font-size:1.2rem;font-weight:600;margin-top:12px}#tbl div{padding:4px 0;border-bottom:1px solid var(--line)}</style>
+</head>
+<body>
+<header><h1>Bài tập T5: Đồng hồ đếm ngược</h1><nav><a href="bt38.html">← Bài Tập 38</a></nav></header>
+<main><section class="card"><h2>Bài tập T5: Đồng hồ đếm ngược</h2><p style="color:var(--muted)">Đếm ngược từ 10 giây về 0 bằng setInterval() và clearInterval().</p>
+<div class="big" id="o">10</div><div class="row"><button id="s">Bắt đầu</button><button class="sec" id="r">Đặt lại</button></div><div class="res" id="m"></div>
+</section></main>
+<script>
+var t=10,id=null,o=document.getElementById("o"),m=document.getElementById("m");
+function show(){o.textContent=t}
+function tick(){t--;show();if(t<=0){clearInterval(id);id=null;m.textContent="Hết giờ!"}}
+document.getElementById("s").onclick=function(){if(id||t<=0)return;m.textContent="";id=setInterval(tick,1000)};
+document.getElementById("r").onclick=function(){clearInterval(id);id=null;t=10;m.textContent="";show()};
+</script>
+</body>
+</html>

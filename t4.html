@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập T4: Chuyển đổi Dark Mode</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.big{font-size:3rem;font-weight:700;text-align:center;margin:14px 0;color:var(--pri)}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.res{font-size:1.2rem;font-weight:600;margin-top:12px}#tbl div{padding:4px 0;border-bottom:1px solid var(--line)}</style>
+</head>
+<body>
+<header><h1>Bài tập T4: Chuyển đổi Dark Mode</h1><nav><a href="bt38.html">← Bài Tập 38</a></nav></header>
+<main><section class="card"><h2>Bài tập T4: Chuyển đổi Dark Mode</h2><p style="color:var(--muted)">Dùng classList.toggle() để thêm/xóa class "dark" trên phần tử &lt;body&gt;.</p>
+<button id="btn">Chuyển giao diện sáng / tối</button>
+</section></main>
+<script>
+document.getElementById("btn").addEventListener("click",function(){document.body.classList.toggle("dark");});
+</script>
+</body>
+</html>

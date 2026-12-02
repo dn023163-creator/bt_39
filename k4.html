@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập K4: Phân Trang Danh Sách</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.res{font-size:1.2rem;font-weight:600;margin-top:12px}</style>
+</head>
+<body>
+<header><h1>Bài tập K4: Phân Trang Danh Sách</h1><nav><a href="bt38.html">← Bài Tập 38</a></nav></header>
+<main><section class="card"><h2>Bài tập K4: Phân Trang Danh Sách</h2><p style="color:var(--muted)">Danh sách 50 mục, mỗi trang 10 mục. Bấm nút số trang để chuyển trang.</p>
+<ul id="list" style="padding-left:20px;margin:0"></ul><div class="row" id="pg"></div>
+</section></main>
+<script src="js/theme.js"></script>
+<script>
+var items=[];for(var i=1;i<=50;i++)items.push("Mục số "+i);
+var per=10,pages=Math.ceil(items.length/per),cur=1;
+var ul=document.getElementById("list"),pg=document.getElementById("pg");
+function render(){
+  ul.innerHTML="";
+  items.slice((cur-1)*per,cur*per).forEach(function(t){var li=document.createElement("li");li.textContent=t;li.style.padding="4px 0";ul.appendChild(li)});
+  pg.innerHTML="";
+  for(var p=1;p<=pages;p++){
+    var b=document.createElement("button");b.textContent=p;b.className="sm"+(p===cur?"":" sec");
+    b.setAttribute("data-p",p);pg.appendChild(b);
+  }
+}
+pg.addEventListener("click",function(e){var p=e.target.getAttribute("data-p");if(p){cur=+p;render()}});
+render();
+</script>
+</body>
+</html>

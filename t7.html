@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập T7: Tính tổng mảng</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.big{font-size:3rem;font-weight:700;text-align:center;margin:14px 0;color:var(--pri)}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.res{font-size:1.2rem;font-weight:600;margin-top:12px}#tbl div{padding:4px 0;border-bottom:1px solid var(--line)}</style>
+</head>
+<body>
+<header><h1>Bài tập T7: Tính tổng mảng</h1><nav><a href="bt38.html">← Bài Tập 38</a></nav></header>
+<main><section class="card"><h2>Bài tập T7: Tính tổng mảng</h2><p style="color:var(--muted)">Khai báo mảng số [1, 5, 10, 2] và hiển thị tổng các phần tử.</p>
+<p>Mảng: <b id="a"></b></p><div class="res" id="m"></div>
+</section></main>
+<script>
+var arr=[1,5,10,2],sum=0;
+for(var i=0;i<arr.length;i++){sum+=arr[i]}
+document.getElementById("a").textContent="["+arr.join(", ")+"]";
+document.getElementById("m").textContent="Tổng = "+sum;
+</script>
+</body>
+</html>

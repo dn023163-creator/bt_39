@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài Tập 38</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Bài Tập 38</h1>
+  <nav><a href="index.html">Đặt lịch khám</a><a href="quiz.html">Bài Tập 37</a></nav>
+</header>
+<main>
+  <section class="card hero">
+    <h2 id="ten"></h2>
+    <p>Mã sinh viên: <b id="ma"></b></p>
+  </section>
+  <section class="card gap"><h3 class="grp">Kết quả bài tập T4 – T8</h3><div class="menu-grid" id="mT"></div></section>
+  <section class="card gap"><h3 class="grp">Kết quả bài tập K4 – K8</h3><div class="menu-grid" id="mK"></div></section>
+</main>
+<script src="js/theme.js"></script>
+<script src="js/links.js"></script>
+<script>
+document.getElementById("ten").textContent=SITE.hoTen;
+document.getElementById("ma").textContent=SITE.mssv;
+function fill(id,obj){
+  var box=document.getElementById(id);
+  Object.keys(obj).forEach(function(k){
+    var a=document.createElement("a");
+    a.textContent="Bài "+k;
+    if(obj[k]){a.href=obj[k];a.target="_blank";a.rel="noopener"}else{a.className="off";a.title="Chưa có link"}
+    box.appendChild(a);
+  });
+}
+fill("mT",SITE.T);fill("mK",SITE.K);
+</script>
+</body>
+</html>
